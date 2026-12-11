@@ -1,0 +1,26 @@
+problem_id = "cannbench-swiglu"
+evaluator = "command"
+primary_metric = "overall_score"
+higher_is_better = true
+
+[benchmark]
+files = ["reference/eval_remote.py"]
+argv = [
+  "python3",
+  "{definition_dir}/reference/eval_remote.py",
+  "--lab",
+  "{lab_dir}",
+  "--evidence-dir",
+  "{evidence_dir}",
+  "--operator",
+  "SwiGlu",
+  "--upstream-commit",
+  "2111d82d9251d36d0600a2426297a82ade5ef4c6",
+  "--repeat",
+  "5",
+  "{candidate_dir}",
+  "{result_json}",
+]
+
+[limits]
+timeout = 1800

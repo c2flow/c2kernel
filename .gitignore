@@ -1,0 +1,17 @@
+# Local lab state
+.c2kernel/
+
+# Local secrets
+.env
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
