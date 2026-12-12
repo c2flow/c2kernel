@@ -189,6 +189,15 @@ def main():
         upstream, wheel = _verify_upstream(req["upstream_dir"], req["upstream_commit"])
         py, env, overlay_pkgs = _prepare_overlay(work, upstream, wheel, req["device"])
         if req["check_only"]:
+            npu_check = (
+                "import sys, torch, torch_npu\n"
+                "if torch.npu.device_count() == 0:\n"
+                f"    sys.exit('No visible NPU for device {req['device']}; check the logical index inside the SSH session')"
+            )
+            probe = subprocess.run([py, "-B", "-c", npu_check], env=env, stdout=subprocess.DEVNULL,
+                                   stderr=subprocess.PIPE, text=True)
+            if probe.returncode:
+                raise RuntimeError(probe.stderr.strip()[-600:] or f"NPU check exited {probe.returncode}")
             reply = {"status": "ok", "upstream_commit": req["upstream_commit"], "packages": overlay_pkgs}
         else:
             (work / "reports").mkdir()
